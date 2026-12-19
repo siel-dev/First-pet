@@ -7,6 +7,11 @@
 # Обери дію: _
 
 import json
+FILE_NAME = "data.json"
+def save_data():
+    with open(FILE_NAME, "w", encoding="utf-8") as file:
+        data = {"categories": categories, "expenses": expenses}
+        json.dump(data, file, ensure_ascii=False, indent=4)
 
 categories = ["Продукти", "Розваги", "Кафе", "Транспорт", "Кіно", "Аптека"]
 expenses = []
@@ -59,6 +64,8 @@ def add_expenses():
 
     # Викликаємо перевірку ліміту прямо всередині add_expenses:
     check_limit()
+    #Збереження даних у json file через виклик функції
+    save_data()
 
 def show_expenses():
     if not expenses:
