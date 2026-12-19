@@ -11,7 +11,21 @@ FILE_NAME = "data.json"
 def save_data():
     with open(FILE_NAME, "w", encoding="utf-8") as file:
         data = {"categories": categories, "expenses": expenses}
-        json.dump(data, file, ensure_ascii=False, indent=4)
+        json.dump(data, file, ensure_ascii=False, indent=4) #dump для запису
+
+def load_data():
+    try:
+        with open(FILE_NAME, "r", encoding="utf-8") as file:
+            data = json.load(file) #load для читання
+            # Для витрат
+            expenses.clear()
+            expenses.extend(data["expenses"])
+
+            #Для категорій
+            categories.clear()
+            categories.extend(data["categories"])
+    except FileNotFoundError:
+        pass
 
 categories = ["Продукти", "Розваги", "Кафе", "Транспорт", "Кіно", "Аптека"]
 expenses = []
@@ -112,7 +126,7 @@ def check_limit():
     else:
         print(f"Поточна остача: {ostacha:.2f}грн, процент від ліміту :{percent:.1f}%/100%")
 
-
+load_data() #Для підтягування даних перед початком роботи проги
 while True:
     print("Пункти меню:\n1.Додати витрату\n2.Показати всі витрати\n3.Статистика по категоріях\n4.Перевірити місячний ліміт\n0.Вихід")
     value = input("_______________________________\nОбери дію:\n")
