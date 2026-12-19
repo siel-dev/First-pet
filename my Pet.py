@@ -3,17 +3,36 @@
 # 2. Показати всі витрати
 # 3. Статистика по категоріях
 # 4. Перевірити місячний ліміт
+# 5. Очистка всіх даних.
 # 0. Вихід
 # Обери дію: _
 
 import json
-FILE_NAME = "data.json"
-def save_data():
+FILE_NAME = "data.json"     #Я хз чуть як із цим працювати і як воно работає
+DEFAULT_CATEGORIES = ["Продукти", "Розваги", "Кафе", "Транспорт", "Кіно", "Аптека"]
+
+categories = DEFAULT_CATEGORIES.copy()  # створюємо окрему незалежну копію списку
+expenses = []
+monthly_limit = 1000
+
+def save_data():        #Я хз чуть як із цим працювати і як воно работає
     with open(FILE_NAME, "w", encoding="utf-8") as file:
         data = {"categories": categories, "expenses": expenses}
         json.dump(data, file, ensure_ascii=False, indent=4) #dump для запису
 
-def load_data():
+def clear_data():
+    priyomka = input("Ти впевнений, що хочеш видалити ВСІ витрати та повернути стандартні категорії? (так/ні):").strip().lower()
+    if priyomka in ("так", "та", "т", "да", "yes", "y", "ага", "+", "t", "true", "ta", "da", "1"):
+        expenses.clear()
+        categories.clear()
+        categories.extend(DEFAULT_CATEGORIES)
+        save_data()  # обов'язково перезаписуємо файл data.json на диску!
+        print("Усі дані очищено!")
+    else:
+        print("Операцію скасовано.")
+        return
+
+def load_data():    #Я хз чуть як із цим працювати і як воно работає
     try:
         with open(FILE_NAME, "r", encoding="utf-8") as file:
             data = json.load(file) #load для читання
@@ -26,10 +45,6 @@ def load_data():
             categories.extend(data["categories"])
     except FileNotFoundError:
         pass
-
-categories = ["Продукти", "Розваги", "Кафе", "Транспорт", "Кіно", "Аптека"]
-expenses = []
-monthly_limit = 1000
 
 def add_expenses():
     print (f"Наявні Категорії:",",".join(categories))
@@ -128,7 +143,7 @@ def check_limit():
 
 load_data() #Для підтягування даних перед початком роботи проги
 while True:
-    print("Пункти меню:\n1.Додати витрату\n2.Показати всі витрати\n3.Статистика по категоріях\n4.Перевірити місячний ліміт\n0.Вихід")
+    print("Пункти меню:\n1.Додати витрату\n2.Показати всі витрати\n3.Статистика по категоріях\n4.Перевірити місячний ліміт\n5.Почистити витрати\n0.Вихід")
     value = input("_______________________________\nОбери дію:\n")
     if value == '1':
         add_expenses()
@@ -138,6 +153,9 @@ while True:
         show_stats()
     elif value == '4':
         check_limit()
+    elif value == '5':
+        clear_data()
+        save_data()
     elif value == '0':
         print("Прощавай")
         break
